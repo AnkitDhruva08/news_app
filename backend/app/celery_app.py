@@ -19,11 +19,7 @@ Base.metadata.create_all(bind=engine)
 @celery_app.on_after_configure.connect
 def setup_periodic_tasks(sender, **kwargs):
     # Executes every minute
-    sender.add_periodic_task(
-        crontab(minute="*"),
-        fetch_and_store_news.s(),
-        name="Fetch news every minute"
-    )
+    sender.add_periodic_task( crontab(minute="*"), fetch_and_store_news.s(), name="Fetch news every minute")
 
 @celery_app.task
 def fetch_and_store_news():
